@@ -1,0 +1,150 @@
+/* Custom CSS Styles extracted from the original <style> block */
+
+/* Ensures the body takes up the full viewport and hides scrollbars */
+.full-screen {
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- Custom Diya Styles --- */
+
+/* Diya Base - Ornate Bowl */
+.diya-base {
+    background-color: #d17a41; /* Clay color */
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    border: 3px solid #ff7e00;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    width: 80px;
+    height: 40px;
+}
+
+/* Diya Oil/Wick area */
+.diya-oil {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    right: 5px;
+    height: 15px;
+    background-color: #ffbf00; /* Oil sheen */
+    border-radius: 50%;
+    box-shadow: 0 0 15px #ffbf00;
+}
+
+/* Diya Flame */
+.diya-flame {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 30px;
+    background: linear-gradient(to top, #ff7e00, #ffeb3b, #fff);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow: 0 0 15px 5px #ff7e00, 0 0 30px 10px #ffeb3b;
+    animation: flame-flicker 0.4s ease-in-out infinite alternate;
+}
+
+/* -------------------------------------------------------------------
+   1. BASE STYLES for the Willow Firework Container and Sparks
+   ------------------------------------------------------------------- */
+#fireworks-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden; /* Crucial: Hides sparks when they fall off-screen */
+    pointer-events: none; /* Allows clicks to go through to the main content */
+    z-index: 30; /* Ensures fireworks are on top of the background */
+}
+
+/* The core element for the firework particles (Sized for a long trail) */
+.firework-spark {
+    position: absolute;
+    width: 3px; /* Spark size */
+    height: 3px;
+    border-radius: 50%;
+    /* Creates a glow/trail effect matching the video's look */
+    box-shadow: 0 0 2px 1px currentColor, 0 0 5px 2px currentColor; 
+    will-change: transform, opacity, box-shadow; /* Optimizes for animation */
+}
+
+/* -------------------------------------------------------------------
+   2. FLOATING LANTERN STYLES (for the small, slow-moving glow)
+   ------------------------------------------------------------------- */
+.floating-lantern {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color);
+    box-shadow: 0 0 8px 3px var(--color); /* Stronger glow for the lantern effect */
+    opacity: 0.7;
+    
+    /* Animation for floating up/around (Keyframe defined in index.html) */
+    animation-name: lantern-drift; 
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform, opacity;
+}
+
+/* -------------------------------------------------------------------
+   3. CONFETTI STYLES (for the little pieces that fall down)
+   ------------------------------------------------------------------- */
+.confetti-element {
+    position: absolute;
+    opacity: 0;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 0 2px var(--color));
+}
+
+.confetti-line {
+    width: 1.5px;
+    height: 8px;
+    border-radius: 1px;
+    /* Use background-color from JS to apply the color */
+    background-color: var(--color);
+}
+
+.confetti-star {
+    width: 5px;
+    height: 5px;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    /* Use background-color from JS to apply the color */
+    background-color: var(--color);
+}
+
+
+/* -------------------------------------------------------------------
+   4. TAILWIND/MESSAGE VIEW STYLES
+   ------------------------------------------------------------------- */
+
+.opacity-0 {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+}
+
+.opacity-100 {
+    opacity: 1;
+    transition: opacity 0.5s ease-in;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Custom disabled state for button */
+.button-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: scale(1); /* Prevent scale on hover when disabled */
+}
+
+/* --- MISC STYLES --- */
+
+/* Diya specific styles for the flame flicker keyframe (defined in index.html) */
+#diya-flame {
+    animation-name: flame-flicker;
+}
